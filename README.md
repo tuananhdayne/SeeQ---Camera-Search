@@ -156,7 +156,17 @@ Chi tiết xem [ARCHITECTURE.md](ARCHITECTURE.md) và [docs/architecture_diagram
 |:---:|:---:|:---:|:---:|:---:|
 | **92,0%** | **0,953** | **0,921** | **92,7%** | 69,6% |
 
-**Hiệu năng:** tracking ~141 FPS · hybrid search ~12 ms/truy vấn · so sánh VLM trên 27 track: Qwen3-VL-2B 0,8 s/track, Qwen3-VL-4B 4,3 s/track, Gemma-4-E2B 10,7 s/track.
+**Hiệu năng** (đo trên tập demo, khoảng 16 track):
+
+| Bước | Thời gian |
+|---|---:|
+| Tracking YOLOv8n + ByteTrack | ~141 FPS |
+| Truy xuất hybrid (dense + BM25, RRF) | ~12 ms |
+| Hybrid + cross-encoder rerank (CPU) | ~0,6 s |
+| Guardrail kiểm tra câu hỏi | ~0,3 s |
+| **Toàn trình một câu hỏi trên web** | **~14 s**, chủ yếu do 2 lượt gọi LLM |
+
+So sánh VLM trên 27 track: Qwen3-VL-2B 0,8 s/track · Qwen3-VL-4B 4,3 s/track · Gemma-4-E2B 10,7 s/track.
 
 ---
 
