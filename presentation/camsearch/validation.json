@@ -1,0 +1,60 @@
+{
+  "slides": 12,
+  "sizes": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "overflow": []
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "overflow": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": []
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "overflow": []
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "overflow": []
+    }
+  ],
+  "svgBounds": [],
+  "ui": [
+    {
+      "page": "landing",
+      "mode": "light",
+      "viewBox": "0 0 64 64",
+      "strokeWidth": "4.5px",
+      "color": "rgb(182, 83, 53)"
+    },
+    {
+      "page": "login",
+      "mode": "light",
+      "viewBox": "0 0 64 64"
+    },
+    {
+      "page": "landing",
+      "mode": "dark",
+      "viewBox": "0 0 64 64",
+      "strokeWidth": "4.5px",
+      "color": "rgb(226, 138, 104)"
+    },
+    {
+      "page": "login",
+      "mode": "dark",
+      "viewBox": "0 0 64 64"
+    }
+  ],
+  "errors": [],
+  "keyboardNavigation": true,
+  "notesToggle": true
+}

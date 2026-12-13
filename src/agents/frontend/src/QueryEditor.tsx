@@ -1,0 +1,26 @@
+import {useState} from 'react';
+import type {AttributeField,Color,Condition,StructuredQuery} from './api';
+import {colors,colorLabels,fieldLabels} from './i18n';
+type Props={value:StructuredQuery;onChange:(query:StructuredQuery)=>void;onSubmit:()=>void;disabled?:boolean};
+const fields=Object.keys(fieldLabels) as AttributeField[];
+export default function QueryEditor({value,onChange,onSubmit,disabled=false}:Props){
+ const [colorMode,setColorMode]=useState<Partial<Record<AttributeField,'colors_any'|'colors_all'>>>({});
+ const update=(conditions:Condition[])=>onChange({...value,conditions});
+ const add=()=>{const field=fields.find(f=>!value.conditions.some(c=>c.field===f));if(field)update([...value.conditions,{field,present:null,colors_any:null,colors_all:null}]);};
+ const patch=(i:number,part:Partial<Condition>)=>update(value.conditions.map((c,n)=>n===i?{...c,...part}:c));
+ const toggleColor=(i:number,which:'colors_any'|'colors_all',color:Color)=>{const c=value.conditions[i], current=c[which]??[];const next=current.includes(color)?current.filter(x=>x!==color):[...current,color];setColorMode(m=>({...m,[c.field]:which}));patch(i,{present:true,colors_any:which==='colors_any'&&next.length?next:null,colors_all:which==='colors_all'&&next.length?next:null});};
+ const changeColorMode=(c:Condition,which:'colors_any'|'colors_all')=>{setColorMode(m=>({...m,[c.field]:which}));const current=c.colors_any??c.colors_all;if(current?.length)patch(value.conditions.indexOf(c),{present:true,colors_any:which==='colors_any'?current:null,colors_all:which==='colors_all'?current:null});};
+ return <section className="query-editor" aria-label="Điều kiện tìm kiếm">
+  <div className="editor-heading"><div><strong>Điều kiện</strong><span> Kết hợp bằng AND</span></div><button className="quiet-button" onClick={add} disabled={disabled||value.conditions.length>=fields.length}>＋ Thêm thuộc tính</button></div>
+  {!value.conditions.length&&<p className="muted">Chưa có điều kiện thuộc tính. Tìm trong phạm vi camera và thời gian đã chọn.</p>}
+  {value.conditions.map((c,i)=><div className="condition-row" key={c.field}>
+   <label className="sr-only" htmlFor={`field-${i}`}>Thuộc tính</label><select id={`field-${i}`} value={c.field} disabled={disabled} onChange={e=>patch(i,{field:e.target.value as AttributeField})}>{fields.map(f=><option key={f} value={f} disabled={value.conditions.some((other,n)=>n!==i&&other.field===f)}>{fieldLabels[f]}</option>)}</select>
+   <label className="sr-only" htmlFor={`presence-${i}`}>Trạng thái</label><select id={`presence-${i}`} value={c.present===null?'unknown':String(c.present)} disabled={disabled} onChange={e=>{const v=e.target.value;patch(i,{present:v==='unknown'?null:v==='true',colors_any:null,colors_all:null});}}><option value="unknown">Không ràng buộc</option><option value="true">Có</option><option value="false">Không có</option></select>
+   <div className="color-controls"><label><input type="radio" name={`color-mode-${i}`} checked={(c.colors_any?.length?'colors_any':c.colors_all?.length?'colors_all':colorMode[c.field]??'colors_any')==='colors_any'} disabled={disabled||c.present!==true} onChange={()=>changeColorMode(c,'colors_any')}/> Màu bất kỳ</label><label><input type="radio" name={`color-mode-${i}`} checked={(c.colors_any?.length?'colors_any':c.colors_all?.length?'colors_all':colorMode[c.field]??'colors_any')==='colors_all'} disabled={disabled||c.present!==true} onChange={()=>changeColorMode(c,'colors_all')}/> Tất cả màu</label></div>
+   <button className="remove-button" type="button" disabled={disabled} aria-label={`Bỏ điều kiện ${fieldLabels[c.field]}`} onClick={()=>update(value.conditions.filter((_,n)=>n!==i))}>Bỏ</button>
+   {c.present===true&&<div className="color-list">{colors.map(color=><label key={color} className="color-option"><input type="checkbox" checked={(c.colors_any??c.colors_all??[]).includes(color)} onChange={()=>toggleColor(i,c.colors_any?.length?'colors_any':c.colors_all?.length?'colors_all':colorMode[c.field]??'colors_any',color)} disabled={disabled}/>{colorLabels[color]}</label>)}</div>}
+  </div>)}
+  <section className="semantic-query-editor" aria-label="Mô tả ngữ nghĩa tùy chọn"><label htmlFor="semantic-description">Mô tả bổ sung để xếp hạng ngữ nghĩa (tùy chọn)</label><p id="semantic-description-help">Mô tả này dùng cosine similarity để xếp hạng mô tả ứng viên. Điểm không phải độ tin cậy hay xác nhận thuộc tính; các điều kiện cấu trúc phía trên vẫn lọc trước. Mô tả để trống sẽ gửi <code>null</code>.</p><textarea id="semantic-description" rows={3} value={value.semantic_query??''} disabled={disabled} placeholder="Ví dụ: người mang chiếc áo khoác tối màu, dáng đi nhanh" aria-describedby="semantic-description-help" onChange={e=>onChange({...value,semantic_query:e.target.value.trim()?e.target.value:null})}/><button type="button" className="inline-link" disabled={disabled||value.semantic_query===null} onClick={()=>onChange({...value,semantic_query:null})}>Xóa mô tả ngữ nghĩa</button></section>
+  <div className="editor-actions"><span className="muted">Lọc camera, thời gian và thuộc tính trước khi xếp hạng</span><button className="primary-button" type="button" disabled={disabled} aria-keyshortcuts="Enter" onClick={onSubmit}>Tìm trong danh sách camera</button></div>
+ </section>;
+}

@@ -1,0 +1,7 @@
+{
+  "transitions": [
+    {"from": "camera_01", "to": "camera_02", "min_seconds": 1, "max_seconds": 60},
+    {"from": "camera_02", "to": "camera_01", "min_seconds": 1, "max_seconds": 60}
+  ],
+  "overlapping_camera_pairs": []
+}

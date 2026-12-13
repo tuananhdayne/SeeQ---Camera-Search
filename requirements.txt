@@ -1,0 +1,3 @@
+# Cài đặt CPU cục bộ; công cụ kiểm thử được tách sang requirements-dev.txt.
+-r requirements-cpu.txt
+-r requirements-runtime.txt

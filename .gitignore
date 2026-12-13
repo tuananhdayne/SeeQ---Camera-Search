@@ -1,0 +1,130 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Runtime data is ignored by data/.gitignore; source code in src/data/ is tracked.
+*.db
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# Test coverage
+htmlcov/
+.coverage
+coverage.xml
+
+# Dữ liệu tạm khi chạy pytest trong workspace Codex.
+.codex/pytest-*/
+.codex/test-temp-*/
+
+# Docker
+docker-compose.override.yml
+
+# Node (frontend)
+node_modules/
+.next/
+out/
+.nuxt/
+
+# Build
+*.pyc
+*.pyo
+
+# AI logs — tracked structure, ignored content
+.ai-log/*.jsonl
+.ai-log/archive/
+
+# Local planning documents; keep internal drafts out of Git.
+docs/internal/
+
+# Video files (do not commit media/video files)
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+# Submission media is intentionally versioned with the presentation.
+!presentation/**/*.mp4
+!presentation/**/*.avi
+!presentation/**/*.mov
+!presentation/**/*.mkv
+!presentation/**/*.webm
+
+# Temporary / Scratch scripts and files
+scratch/
+
+# Real video evaluations keep their report files, but not copied media/databases/crops.
+benchmarks/test_car_*/
+
+# Local pipeline generated attributes & crops (Local runtime output)
+tracking_v3/
+data/tracking/
+data/attributes/workspace_attributes.auto.json
+data/attributes/cameras/cam_asset-*.json
+# eval (không đẩy video trong thư mục eval)
+eval/*.mp4
+eval/*.avi
+eval/*.mov
+eval/*.mkv
+eval/*.webm
+eval/*.m4v
+eval/**/*.mp4
+eval/**/*.avi
+eval/**/*.mov
+eval/**/*.mkv
+eval/**/*.webm
+eval/**/*.m4v
+eval/*.jpg
+eval/*.jpeg
+eval/*.png
+eval/*.gif
+eval/*.webp
+eval/*.bmp
+eval/*.tiff
+eval/**/*.jpg
+eval/**/*.jpeg
+eval/**/*.png
+eval/**/*.gif
+eval/**/*.webp
+eval/**/*.bmp
+eval/**/*.tiff
+eval/__pycache__/
+eval/predictions/tracking/
+eval/predictions/track_frames/
+eval/predictions/pipeline.log
+:memory:.ses
+
+# Attribute evaluation runtime outputs
+eval/predictions/
+eval/golden/*.json
+eval/golden/*evaluation*.md
+benchmarks/results/vlm_benchmark_*.json
+tests/visual_search_results.json

@@ -1,0 +1,254 @@
+services:
+  backend:
+    image: camsearch-backend:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: camsearch-backend
+    restart: unless-stopped
+    ports:
+    - "${BACKEND_PORT:-127.0.0.1:8000}:8000"
+    env_file:
+    - .env
+    environment:
+    - APP_ENV=production
+    - APP_HOST=0.0.0.0
+    - APP_PORT=8000
+    - HF_HOME=/app/data/cache/huggingface
+    - JOB_BACKEND=rq
+    - REDIS_URL=redis://redis:6379/0
+    - QDRANT_URL=http://qdrant:6333
+    - RESOURCE_MODE=${RESOURCE_MODE:-conservative}
+    - OMP_NUM_THREADS=${OMP_NUM_THREADS:-2}
+    - OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-2}
+    - MKL_NUM_THREADS=${MKL_NUM_THREADS:-2}
+    volumes:
+    - ./data:/app/data
+    - ./src:/app/src:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    networks:
+    - camsearch-network
+    init: true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    mem_limit: ${BACKEND_MEMORY_LIMIT:-950M}
+    cpu_shares: 2048
+    stop_grace_period: 30s
+
+  tracking_worker:
+    image: camsearch-backend:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: camsearch-tracking-worker
+    restart: unless-stopped
+    env_file:
+    - .env
+    environment:
+    - JOB_BACKEND=rq
+    - REDIS_URL=redis://redis:6379/0
+    - QDRANT_URL=http://qdrant:6333
+    - TRACKING_DEVICE=cpu
+    - TRACKING_THREADS=2
+    - TRACKING_REID_BACKEND=openvino
+    - TRACKING_FPS=5
+    - TRACKING_IMGSZ=512
+    - HF_HOME=/app/data/cache/huggingface
+    - RESOURCE_MODE=${RESOURCE_MODE:-conservative}
+    - OMP_NUM_THREADS=${OMP_NUM_THREADS:-2}
+    - OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-2}
+    - MKL_NUM_THREADS=${MKL_NUM_THREADS:-2}
+    volumes:
+    - ./data:/app/data
+    - ./src:/app/src:ro
+    command:
+    - python
+    - -m
+    - src.worker
+    - tracking
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -m
+      - src.worker
+      - tracking
+      - --health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+    depends_on:
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    networks:
+    - camsearch-network
+    init: true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    mem_limit: ${TRACKING_WORKER_MEMORY_LIMIT:-900M}
+    cpu_shares: 512
+    stop_grace_period: 30s
+
+  privacy_worker:
+    image: camsearch-backend:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: camsearch-privacy-worker
+    restart: unless-stopped
+    env_file:
+    - .env
+    environment:
+    - JOB_BACKEND=rq
+    - REDIS_URL=redis://redis:6379/0
+    - TRACKING_DEVICE=cpu
+    - HF_HOME=/app/data/cache/huggingface
+    - RESOURCE_MODE=${RESOURCE_MODE:-conservative}
+    - OMP_NUM_THREADS=${OMP_NUM_THREADS:-1}
+    - OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-1}
+    - MKL_NUM_THREADS=${MKL_NUM_THREADS:-1}
+    volumes:
+    - ./data:/app/data
+    - ./src:/app/src:ro
+    command:
+    - python
+    - -m
+    - src.worker
+    - privacy
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -m
+      - src.worker
+      - privacy
+      - --health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+    - camsearch-network
+    init: true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    mem_limit: ${PRIVACY_WORKER_MEMORY_LIMIT:-650M}
+    cpu_shares: 512
+    stop_grace_period: 30s
+
+  redis:
+    image: redis:7-alpine
+    container_name: camsearch-redis
+    restart: unless-stopped
+    command:
+    - redis-server
+    - --appendonly
+    - 'yes'
+    - --maxmemory-policy
+    - noeviction
+    - --maxmemory
+    - ${REDIS_MAXMEMORY:-50mb}
+    volumes:
+    - redis_data:/data
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+    - camsearch-network
+    init: true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    mem_limit: ${REDIS_MEMORY_LIMIT:-100M}
+    cpu_shares: 1024
+
+  qdrant:
+    image: qdrant/qdrant:v1.19.0
+    container_name: camsearch-qdrant
+    restart: unless-stopped
+    volumes:
+    - qdrant_data:/qdrant/storage
+    networks:
+    - camsearch-network
+    init: true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    mem_limit: ${QDRANT_MEMORY_LIMIT:-600M}
+    cpu_shares: 1024
+
+  frontend:
+    build:
+      context: ./src/agents/frontend
+      dockerfile: Dockerfile
+    container_name: camsearch-frontend
+    restart: unless-stopped
+    ports:
+    - "${FRONTEND_PORT:-80}:5173"
+    depends_on:
+      backend:
+        condition: service_healthy
+        restart: true
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q --spider http://127.0.0.1:5173/healthz || exit 1
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+    - camsearch-network
+    init: true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    mem_limit: ${FRONTEND_MEMORY_LIMIT:-150M}
+    cpu_shares: 1024
+
+networks:
+  camsearch-network:
+    driver: bridge
+
+volumes:
+  redis_data: null
+  qdrant_data: null

@@ -1,0 +1,24 @@
+# Các phiên bản đã chạy trong hệ thống; chỉ cài một biến thể OpenCV headless.
+fastapi==0.143.0
+uvicorn==0.54.0
+httptools==0.9.0
+uvloop==0.23.0; sys_platform != "win32"
+pydantic==2.14.1
+pydantic-settings==2.15.0
+python-dotenv==1.2.4
+rq==2.12.0
+redis==8.1.0
+httpx==0.28.1
+numpy==2.4.6
+opencv-python-headless==5.0.0.93
+onnxruntime==1.31.0
+ultralytics-opencv-headless==8.4.160
+lap==0.5.13
+pillow==12.3.0
+openvino==2026.4.1
+portalocker==3.2.0
+langchain-core==1.6.9
+langchain-openai==1.7.0
+langgraph==1.2.14
+qdrant-client==1.19.1
+sentence-transformers==6.1.0

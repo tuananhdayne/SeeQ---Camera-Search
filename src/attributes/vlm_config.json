@@ -1,0 +1,30 @@
+{
+  "_comment": "Cấu hình HTTP endpoint cho Vision-Language Model (VLM). Bạn có thể chọn active_profile bên dưới hoặc ghi đè qua file .env (VLM_ENDPOINT_URL)",
+  "active_profile": "local_lm_studio",
+  "profiles": {
+    "ai_gateway": {
+      "endpoint_url": "http://localhost:20128/v1/chat/completions",
+      "model": "ag/gemini-2.5-flash",
+      "api_type": "openai",
+      "api_key": ""
+    },
+    "local_lm_studio": {
+      "endpoint_url": "http://localhost:1234/v1/chat/completions",
+      "model": "qwen/qwen3-vl-4b",
+      "api_type": "openai"
+    },
+    "remote_tunnel_template": {
+      "endpoint_url": "http://localhost:8000/predict",
+      "model": "qwen/qwen3-vl-4b",
+      "api_type": "predict"
+    },
+    "openai_gpt4o_mini": {
+      "endpoint_url": "https://api.openai.com/v1/chat/completions",
+      "model": "gpt-4o-mini",
+      "api_type": "openai"
+    }
+  },
+  "endpoint_url": "http://localhost:1234/v1/chat/completions",
+  "model": "qwen/qwen3-vl-4b",
+  "api_type": "openai"
+}

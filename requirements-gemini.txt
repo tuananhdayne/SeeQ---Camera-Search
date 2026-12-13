@@ -1,0 +1,2 @@
+# Tùy chọn khi dùng Gemini trực tiếp, không cần nếu Gemini đi qua proxy OpenAI.
+langchain-google-genai>=4,<5

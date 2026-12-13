@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .ink{fill:#102d48}.hot{fill:#c95d37}.dot{fill:#fff}
+    @media(prefers-color-scheme:dark){.ink{fill:#f4f1e9}.hot{fill:#e78b66}.dot{fill:#191916}}
+  </style>
+  <path class="ink" d="M32 3a29 29 0 0 0-1 58c10 0 18-5 24-12l-9-9c-3 5-8 8-14 8a16 16 0 1 1 0-32V3Z"/>
+  <path class="hot" d="M34 3v13a16 16 0 0 1 14 23l9 9A29 29 0 0 0 34 3Z"/>
+  <circle class="ink" cx="32" cy="32" r="11"/>
+  <circle class="dot" cx="37" cy="27" r="3"/>
+  <path class="hot" d="m45 44 14 14-7 6-14-14Z"/>
+</svg>

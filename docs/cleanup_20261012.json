@@ -1,0 +1,99 @@
+{
+    "workspace":  "D:\\nghia\\vin\\P-002",
+    "status":  "completed",
+    "completed_at":  "2026-10-12T16:06:21.1452214Z",
+    "delete_source_videos":  true,
+    "entries":  [
+                    {
+                        "path":  "D:\\nghia\\vin\\P-002\\data\\attributes\\cameras",
+                        "files":  2,
+                        "bytes":  45844
+                    },
+                    {
+                        "path":  "D:\\nghia\\vin\\P-002\\data\\attributes\\workspace_attributes.auto.json",
+                        "files":  1,
+                        "bytes":  45842
+                    },
+                    {
+                        "path":  "D:\\nghia\\vin\\P-002\\data\\index\\qdrant",
+                        "files":  0,
+                        "bytes":  0
+                    },
+                    {
+                        "path":  "D:\\nghia\\vin\\P-002\\data\\index\\search_ui\\workspace",
+                        "files":  4,
+                        "bytes":  2764
+                    },
+                    {
+                        "path":  "D:\\nghia\\vin\\P-002\\data\\privacy\\blurred",
+                        "files":  26,
+                        "bytes":  4950248
+                    },
+                    {
+                        "path":  "D:\\nghia\\vin\\P-002\\data\\privacy\\jobs",
+                        "files":  0,
+                        "bytes":  0
+                    },
+                    {
+                        "path":  "D:\\nghia\\vin\\P-002\\data\\tracking\\workspace_3videos",
+                        "files":  1,
+                        "bytes":  261323
+                    },
+                    {
+                        "path":  "D:\\nghia\\vin\\P-002\\data\\tracking_v3\\frames",
+                        "files":  0,
+                        "bytes":  0
+                    },
+                    {
+                        "path":  "D:\\nghia\\vin\\P-002\\data\\tracking_v3\\tracks",
+                        "files":  0,
+                        "bytes":  0
+                    },
+                    {
+                        "path":  "D:\\nghia\\vin\\P-002\\data\\tracking_v3\\workspace",
+                        "files":  30,
+                        "bytes":  24197978
+                    }
+                ],
+    "protected_models":  [
+                             {
+                                 "path":  "D:\\nghia\\vin\\P-002\\data\\models\\osnet_ain_x1_0_msmt17.pth",
+                                 "sha256":  "8A07E8DA38946F7CEE37F4561617BF8B6D2FE8F3A4027852893EA092E46D919F"
+                             },
+                             {
+                                 "path":  "D:\\nghia\\vin\\P-002\\data\\models\\plate_yolox_tiny_640.onnx",
+                                 "sha256":  "E5350BB2152EB44FA129B2438D1E39BBBF3C27ACCFE51CD893CE6E17D028D0B9"
+                             },
+                             {
+                                 "path":  "D:\\nghia\\vin\\P-002\\data\\models\\scrfd_2.5g.onnx",
+                                 "sha256":  "041F73F47371333D1D17A6FEE6C8AB4E6AECABEFE398FF32CCA4E2D5EAEE0AF9"
+                             },
+                             {
+                                 "path":  "D:\\nghia\\vin\\P-002\\data\\models\\osnet_ain_openvino\\osnet_ain_x1_0.bin",
+                                 "sha256":  "C68F23529A4E6A3FD4D6489628CB20EE2A628076323222AFEED13EB0A3AA6346"
+                             },
+                             {
+                                 "path":  "D:\\nghia\\vin\\P-002\\data\\models\\osnet_ain_openvino\\osnet_ain_x1_0.json",
+                                 "sha256":  "94A4CEFEB09F3CD522E9C204CDB6F87C3A46AB5C3B1C76C4E13F25318A8E1674"
+                             },
+                             {
+                                 "path":  "D:\\nghia\\vin\\P-002\\data\\models\\osnet_ain_openvino\\osnet_ain_x1_0.xml",
+                                 "sha256":  "A4CDAFC4133CDB3AD6AB9B19828C8270DB4569B27639722032889FC250D9F4E9"
+                             },
+                             {
+                                 "path":  "D:\\nghia\\vin\\P-002\\data\\models\\vehicle-attributes-recognition-barrier-0042\\vehicle-attributes-recognition-barrier-0042.bin",
+                                 "sha256":  "717BFD7413FFD5EE6D08C5E087CAA0A48CC69646BD68B7791C62C825399620B4"
+                             },
+                             {
+                                 "path":  "D:\\nghia\\vin\\P-002\\data\\models\\vehicle-attributes-recognition-barrier-0042\\vehicle-attributes-recognition-barrier-0042.xml",
+                                 "sha256":  "B669E6F98C66525F1849DB4D16DF8C92876164BB41D6420F84A8D3AE9B4DC699"
+                             }
+                         ],
+    "env_sha256":  "EFDF162F293500DD2D7B839D489246ACD223864C65EAA7E00D3AAF106D6AB979",
+    "total_files":  64,
+    "total_bytes":  29503999,
+    "removed_docker_volumes":  [
+                                   "p-002_redis_data",
+                                   "p-002_qdrant_data"
+                               ]
+}

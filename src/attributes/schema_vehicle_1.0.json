@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vehicle extension to tracking record schema 1.0",
+  "type": "object",
+  "required": [
+    "object_type",
+    "object_class",
+    "detector_class_id",
+    "vehicle_attributes"
+  ],
+  "properties": {
+    "object_type": {
+      "const": "vehicle"
+    },
+    "object_class": {
+      "enum": [
+        "bicycle",
+        "motorcycle",
+        "car",
+        "bus",
+        "truck"
+      ]
+    },
+    "detector_class_id": {
+      "enum": [
+        1,
+        2,
+        3,
+        5,
+        7
+      ]
+    },
+    "vehicle_attributes": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/VehicleValue"
+      }
+    }
+  },
+  "$defs": {
+    "VehicleValue": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "value",
+        "evidence_ids"
+      ],
+      "title": "VehicleValue",
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "object_class": {
+            "const": "bicycle"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "detector_class_id": {
+            "const": 1
+          },
+          "vehicle_attributes": {
+            "required": [
+              "object_visible",
+              "color",
+              "visible_text",
+              "bicycle_type",
+              "has_basket",
+              "has_rear_rack",
+              "rider_present"
+            ],
+            "propertyNames": {
+              "enum": [
+                "object_visible",
+                "color",
+                "visible_text",
+                "bicycle_type",
+                "has_basket",
+                "has_rear_rack",
+                "rider_present"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "object_class": {
+            "const": "car"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "detector_class_id": {
+            "const": 2
+          },
+          "vehicle_attributes": {
+            "required": [
+              "object_visible",
+              "color",
+              "visible_text",
+              "body_style",
+              "plate_text",
+              "has_roof_rack",
+              "has_roof_cargo"
+            ],
+            "propertyNames": {
+              "enum": [
+                "object_visible",
+                "color",
+                "visible_text",
+                "body_style",
+                "plate_text",
+                "has_roof_rack",
+                "has_roof_cargo"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "object_class": {
+            "const": "motorcycle"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "detector_class_id": {
+            "const": 3
+          },
+          "vehicle_attributes": {
+            "required": [
+              "object_visible",
+              "color",
+              "visible_text",
+              "motorcycle_type",
+              "plate_text",
+              "rider_present",
+              "has_top_box"
+            ],
+            "propertyNames": {
+              "enum": [
+                "object_visible",
+                "color",
+                "visible_text",
+                "motorcycle_type",
+                "plate_text",
+                "rider_present",
+                "has_top_box"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "object_class": {
+            "const": "bus"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "detector_class_id": {
+            "const": 5
+          },
+          "vehicle_attributes": {
+            "required": [
+              "object_visible",
+              "color",
+              "visible_text",
+              "bus_type",
+              "plate_text",
+              "route_text",
+              "has_roof_cargo"
+            ],
+            "propertyNames": {
+              "enum": [
+                "object_visible",
+                "color",
+                "visible_text",
+                "bus_type",
+                "plate_text",
+                "route_text",
+                "has_roof_cargo"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "object_class": {
+            "const": "truck"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "detector_class_id": {
+            "const": 7
+          },
+          "vehicle_attributes": {
+            "required": [
+              "object_visible",
+              "color",
+              "visible_text",
+              "cargo_body",
+              "plate_text",
+              "trailer_present",
+              "cargo_visible"
+            ],
+            "propertyNames": {
+              "enum": [
+                "object_visible",
+                "color",
+                "visible_text",
+                "cargo_body",
+                "plate_text",
+                "trailer_present",
+                "cargo_visible"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

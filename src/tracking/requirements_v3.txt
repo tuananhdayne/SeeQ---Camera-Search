@@ -1,0 +1,6 @@
+# Standalone v3 dependencies; the application requirements include these too.
+ultralytics==8.4.160
+torch>=2.6
+torchvision
+openvino>=2025.0,<2027
+pydantic-settings>=2.7.0

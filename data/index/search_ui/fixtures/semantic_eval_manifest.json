@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "dataset_mode": "mock",
+  "active_runs": [
+    {
+      "camera_id": "c1",
+      "video_id": "v1",
+      "run_id": "r1"
+    },
+    {
+      "camera_id": "c2",
+      "video_id": "v1",
+      "run_id": "r1"
+    }
+  ],
+  "source_hashes": {},
+  "sample_media": [
+    {
+      "key": {
+        "camera_id": "c1",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t1"
+      },
+      "sample_id": "s1",
+      "image_kind": "unknown",
+      "frame_width": null,
+      "frame_height": null
+    },
+    {
+      "key": {
+        "camera_id": "c1",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t2"
+      },
+      "sample_id": "s1",
+      "image_kind": "unknown",
+      "frame_width": null,
+      "frame_height": null
+    },
+    {
+      "key": {
+        "camera_id": "c1",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t3"
+      },
+      "sample_id": "s1",
+      "image_kind": "unknown",
+      "frame_width": null,
+      "frame_height": null
+    },
+    {
+      "key": {
+        "camera_id": "c1",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t4"
+      },
+      "sample_id": "s1",
+      "image_kind": "unknown",
+      "frame_width": null,
+      "frame_height": null
+    },
+    {
+      "key": {
+        "camera_id": "c1",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t5"
+      },
+      "sample_id": "s1",
+      "image_kind": "unknown",
+      "frame_width": null,
+      "frame_height": null
+    },
+    {
+      "key": {
+        "camera_id": "c1",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t6"
+      },
+      "sample_id": "s1",
+      "image_kind": "unknown",
+      "frame_width": null,
+      "frame_height": null
+    },
+    {
+      "key": {
+        "camera_id": "c2",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t1"
+      },
+      "sample_id": "s1",
+      "image_kind": "unknown",
+      "frame_width": null,
+      "frame_height": null
+    },
+    {
+      "key": {
+        "camera_id": "c2",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t2"
+      },
+      "sample_id": "s1",
+      "image_kind": "unknown",
+      "frame_width": null,
+      "frame_height": null
+    },
+    {
+      "key": {
+        "camera_id": "c2",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t3"
+      },
+      "sample_id": "s1",
+      "image_kind": "unknown",
+      "frame_width": null,
+      "frame_height": null
+    },
+    {
+      "key": {
+        "camera_id": "c2",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t4"
+      },
+      "sample_id": "s1",
+      "image_kind": "unknown",
+      "frame_width": null,
+      "frame_height": null
+    },
+    {
+      "key": {
+        "camera_id": "c2",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t5"
+      },
+      "sample_id": "s1",
+      "image_kind": "unknown",
+      "frame_width": null,
+      "frame_height": null
+    },
+    {
+      "key": {
+        "camera_id": "c2",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t6"
+      },
+      "sample_id": "s1",
+      "image_kind": "unknown",
+      "frame_width": null,
+      "frame_height": null
+    }
+  ]
+}
+

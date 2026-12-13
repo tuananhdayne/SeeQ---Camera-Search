@@ -1,0 +1,172 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TrackAttributesRecord",
+  "description": "Schema 1.0 trích xuất thuộc tính ngoại hình đối tượng người từ video tracking qua VLM",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "camera_id",
+    "video_id",
+    "run_id",
+    "track_id",
+    "start_ms",
+    "end_ms",
+    "attributes",
+    "description",
+    "evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0",
+      "description": "Phiên bản schema"
+    },
+    "camera_id": {
+      "type": "string",
+      "description": "ID camera"
+    },
+    "video_id": {
+      "type": "string",
+      "description": "ID video nguồn"
+    },
+    "run_id": {
+      "type": "string",
+      "description": "ID phiên chạy pipeline"
+    },
+    "track_id": {
+      "type": "string",
+      "description": "ID track của đối tượng theo dõi"
+    },
+    "start_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Thời điểm bắt đầu track (ms)"
+    },
+    "end_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Thời điểm kết thúc track (ms)"
+    },
+    "attributes": {
+      "type": "object",
+      "required": [
+        "hat",
+        "upper_clothing",
+        "lower_clothing",
+        "handbag",
+        "backpack"
+      ],
+      "properties": {
+        "hat": {
+          "$ref": "#/definitions/AttributeItem"
+        },
+        "upper_clothing": {
+          "$ref": "#/definitions/AttributeItem"
+        },
+        "lower_clothing": {
+          "$ref": "#/definitions/AttributeItem"
+        },
+        "handbag": {
+          "$ref": "#/definitions/AttributeItem"
+        },
+        "backpack": {
+          "$ref": "#/definitions/AttributeItem"
+        }
+      }
+    },
+    "description": {
+      "type": "object",
+      "required": [
+        "text",
+        "language",
+        "evidence_ids"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Câu mô tả tự nhiên tiếng Việt"
+        },
+        "language": {
+          "type": "string",
+          "const": "vi"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "sample_id",
+          "time_ms",
+          "image_path",
+          "bbox_xyxy"
+        ],
+        "properties": {
+          "sample_id": {
+            "type": "string"
+          },
+          "time_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "image_path": {
+            "type": "string"
+          },
+          "bbox_xyxy": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "AttributeItem": {
+      "type": "object",
+      "required": [
+        "present",
+        "colors",
+        "evidence_ids"
+      ],
+      "properties": {
+        "present": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "true nếu có, false nếu không có, null nếu không rõ"
+        },
+        "colors": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Danh sách màu tiếng Anh hoặc null"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

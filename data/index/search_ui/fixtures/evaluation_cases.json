@@ -1,0 +1,1081 @@
+[
+  {
+    "id": "structured-01",
+    "dataset_mode": "mock",
+    "split": "structured",
+    "text": "áo đỏ",
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [
+        {
+          "field": "upper_clothing",
+          "present": true,
+          "colors_any": [
+            "red"
+          ],
+          "colors_all": null
+        }
+      ],
+      "logic": "and",
+      "semantic_query": null
+    },
+    "expected_keys": [
+      {
+        "camera_id": "c1",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t1"
+      },
+      {
+        "camera_id": "c2",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t1"
+      }
+    ],
+    "relevant": [
+      {
+        "key": {
+          "camera_id": "c1",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t1"
+        },
+        "grade": 3
+      },
+      {
+        "key": {
+          "camera_id": "c2",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t1"
+        },
+        "grade": 3
+      }
+    ]
+  },
+  {
+    "id": "structured-02",
+    "dataset_mode": "mock",
+    "split": "structured",
+    "text": "áo xanh dương",
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [
+        {
+          "field": "upper_clothing",
+          "present": true,
+          "colors_any": [
+            "blue"
+          ],
+          "colors_all": null
+        }
+      ],
+      "logic": "and",
+      "semantic_query": null
+    },
+    "expected_keys": [
+      {
+        "camera_id": "c1",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t2"
+      },
+      {
+        "camera_id": "c2",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t2"
+      }
+    ],
+    "relevant": [
+      {
+        "key": {
+          "camera_id": "c1",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t2"
+        },
+        "grade": 3
+      },
+      {
+        "key": {
+          "camera_id": "c2",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t2"
+        },
+        "grade": 3
+      }
+    ]
+  },
+  {
+    "id": "structured-03",
+    "dataset_mode": "mock",
+    "split": "structured",
+    "text": "áo đen",
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [
+        {
+          "field": "upper_clothing",
+          "present": true,
+          "colors_any": [
+            "black"
+          ],
+          "colors_all": null
+        }
+      ],
+      "logic": "and",
+      "semantic_query": null
+    },
+    "expected_keys": [
+      {
+        "camera_id": "c1",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t3"
+      },
+      {
+        "camera_id": "c2",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t3"
+      }
+    ],
+    "relevant": [
+      {
+        "key": {
+          "camera_id": "c1",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t3"
+        },
+        "grade": 3
+      },
+      {
+        "key": {
+          "camera_id": "c2",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t3"
+        },
+        "grade": 3
+      }
+    ]
+  },
+  {
+    "id": "structured-04",
+    "dataset_mode": "mock",
+    "split": "structured",
+    "text": "áo trắng",
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [
+        {
+          "field": "upper_clothing",
+          "present": true,
+          "colors_any": [
+            "white"
+          ],
+          "colors_all": null
+        }
+      ],
+      "logic": "and",
+      "semantic_query": null
+    },
+    "expected_keys": [
+      {
+        "camera_id": "c1",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t4"
+      },
+      {
+        "camera_id": "c2",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t4"
+      }
+    ],
+    "relevant": [
+      {
+        "key": {
+          "camera_id": "c1",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t4"
+        },
+        "grade": 3
+      },
+      {
+        "key": {
+          "camera_id": "c2",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t4"
+        },
+        "grade": 3
+      }
+    ]
+  },
+  {
+    "id": "structured-05",
+    "dataset_mode": "mock",
+    "split": "structured",
+    "text": "áo xanh lá",
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [
+        {
+          "field": "upper_clothing",
+          "present": true,
+          "colors_any": [
+            "green"
+          ],
+          "colors_all": null
+        }
+      ],
+      "logic": "and",
+      "semantic_query": null
+    },
+    "expected_keys": [
+      {
+        "camera_id": "c1",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t5"
+      },
+      {
+        "camera_id": "c2",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t5"
+      }
+    ],
+    "relevant": [
+      {
+        "key": {
+          "camera_id": "c1",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t5"
+        },
+        "grade": 3
+      },
+      {
+        "key": {
+          "camera_id": "c2",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t5"
+        },
+        "grade": 3
+      }
+    ]
+  },
+  {
+    "id": "structured-06",
+    "dataset_mode": "mock",
+    "split": "structured",
+    "text": "áo vàng",
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [
+        {
+          "field": "upper_clothing",
+          "present": true,
+          "colors_any": [
+            "yellow"
+          ],
+          "colors_all": null
+        }
+      ],
+      "logic": "and",
+      "semantic_query": null
+    },
+    "expected_keys": [
+      {
+        "camera_id": "c1",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t6"
+      },
+      {
+        "camera_id": "c2",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t6"
+      }
+    ],
+    "relevant": [
+      {
+        "key": {
+          "camera_id": "c1",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t6"
+        },
+        "grade": 3
+      },
+      {
+        "key": {
+          "camera_id": "c2",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t6"
+        },
+        "grade": 3
+      }
+    ]
+  },
+  {
+    "id": "structured-07",
+    "dataset_mode": "mock",
+    "split": "structured",
+    "text": "áo đỏ",
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [
+        {
+          "field": "upper_clothing",
+          "present": true,
+          "colors_any": [
+            "red"
+          ],
+          "colors_all": null
+        }
+      ],
+      "logic": "and",
+      "semantic_query": null
+    },
+    "expected_keys": [
+      {
+        "camera_id": "c1",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t1"
+      },
+      {
+        "camera_id": "c2",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t1"
+      }
+    ],
+    "relevant": [
+      {
+        "key": {
+          "camera_id": "c1",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t1"
+        },
+        "grade": 3
+      },
+      {
+        "key": {
+          "camera_id": "c2",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t1"
+        },
+        "grade": 3
+      }
+    ]
+  },
+  {
+    "id": "structured-08",
+    "dataset_mode": "mock",
+    "split": "structured",
+    "text": "áo xanh dương",
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [
+        {
+          "field": "upper_clothing",
+          "present": true,
+          "colors_any": [
+            "blue"
+          ],
+          "colors_all": null
+        }
+      ],
+      "logic": "and",
+      "semantic_query": null
+    },
+    "expected_keys": [
+      {
+        "camera_id": "c1",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t2"
+      },
+      {
+        "camera_id": "c2",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t2"
+      }
+    ],
+    "relevant": [
+      {
+        "key": {
+          "camera_id": "c1",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t2"
+        },
+        "grade": 3
+      },
+      {
+        "key": {
+          "camera_id": "c2",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t2"
+        },
+        "grade": 3
+      }
+    ]
+  },
+  {
+    "id": "structured-09",
+    "dataset_mode": "mock",
+    "split": "structured",
+    "text": "áo đen",
+    "gold_query": {
+      "camera_ids": [
+        "c1"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [
+        {
+          "field": "upper_clothing",
+          "present": true,
+          "colors_any": [
+            "black"
+          ],
+          "colors_all": null
+        }
+      ],
+      "logic": "and",
+      "semantic_query": null
+    },
+    "expected_keys": [
+      {
+        "camera_id": "c1",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t3"
+      }
+    ],
+    "relevant": [
+      {
+        "key": {
+          "camera_id": "c1",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t3"
+        },
+        "grade": 3
+      }
+    ]
+  },
+  {
+    "id": "structured-10",
+    "dataset_mode": "mock",
+    "split": "structured",
+    "text": "áo trắng",
+    "gold_query": {
+      "camera_ids": [
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [
+        {
+          "field": "upper_clothing",
+          "present": true,
+          "colors_any": [
+            "white"
+          ],
+          "colors_all": null
+        }
+      ],
+      "logic": "and",
+      "semantic_query": null
+    },
+    "expected_keys": [
+      {
+        "camera_id": "c2",
+        "video_id": "v1",
+        "run_id": "r1",
+        "track_id": "t4"
+      }
+    ],
+    "relevant": [
+      {
+        "key": {
+          "camera_id": "c2",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t4"
+        },
+        "grade": 3
+      }
+    ]
+  },
+  {
+    "id": "semantic-01",
+    "dataset_mode": "mock",
+    "split": "calibration",
+    "text": "Người mặc áo màu đỏ",
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [],
+      "logic": "and",
+      "semantic_query": "áo đỏ"
+    },
+    "relevant": [
+      {
+        "key": {
+          "camera_id": "c1",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t1"
+        },
+        "grade": 3
+      },
+      {
+        "key": {
+          "camera_id": "c2",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t1"
+        },
+        "grade": 3
+      }
+    ]
+  },
+  {
+    "id": "semantic-02",
+    "dataset_mode": "mock",
+    "split": "calibration",
+    "text": "Người mặc áo xanh dương",
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [],
+      "logic": "and",
+      "semantic_query": "áo xanh dương"
+    },
+    "relevant": [
+      {
+        "key": {
+          "camera_id": "c1",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t2"
+        },
+        "grade": 3
+      },
+      {
+        "key": {
+          "camera_id": "c2",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t2"
+        },
+        "grade": 3
+      }
+    ]
+  },
+  {
+    "id": "semantic-03",
+    "dataset_mode": "mock",
+    "split": "calibration",
+    "text": "Người mặc áo màu đen",
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [],
+      "logic": "and",
+      "semantic_query": "áo đen"
+    },
+    "relevant": [
+      {
+        "key": {
+          "camera_id": "c1",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t3"
+        },
+        "grade": 3
+      },
+      {
+        "key": {
+          "camera_id": "c2",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t3"
+        },
+        "grade": 3
+      }
+    ]
+  },
+  {
+    "id": "semantic-04",
+    "dataset_mode": "mock",
+    "split": "calibration",
+    "text": "Người mặc áo màu trắng",
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [],
+      "logic": "and",
+      "semantic_query": "áo trắng"
+    },
+    "relevant": [
+      {
+        "key": {
+          "camera_id": "c1",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t4"
+        },
+        "grade": 3
+      },
+      {
+        "key": {
+          "camera_id": "c2",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t4"
+        },
+        "grade": 3
+      }
+    ]
+  },
+  {
+    "id": "semantic-05",
+    "dataset_mode": "mock",
+    "split": "holdout",
+    "text": "Người mặc áo màu xanh lá",
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [],
+      "logic": "and",
+      "semantic_query": "áo xanh lá"
+    },
+    "relevant": [
+      {
+        "key": {
+          "camera_id": "c1",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t5"
+        },
+        "grade": 3
+      },
+      {
+        "key": {
+          "camera_id": "c2",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t5"
+        },
+        "grade": 3
+      }
+    ]
+  },
+  {
+    "id": "semantic-06",
+    "dataset_mode": "mock",
+    "split": "holdout",
+    "text": "Người mặc áo màu vàng",
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [],
+      "logic": "and",
+      "semantic_query": "áo vàng"
+    },
+    "relevant": []
+  },
+  {
+    "id": "semantic-07",
+    "dataset_mode": "mock",
+    "split": "holdout",
+    "text": "Người có áo đỏ",
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [],
+      "logic": "and",
+      "semantic_query": "áo màu đỏ"
+    },
+    "relevant": [
+      {
+        "key": {
+          "camera_id": "c1",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t1"
+        },
+        "grade": 3
+      },
+      {
+        "key": {
+          "camera_id": "c2",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t1"
+        },
+        "grade": 3
+      }
+    ]
+  },
+  {
+    "id": "semantic-08",
+    "dataset_mode": "mock",
+    "split": "holdout",
+    "text": "Người mặc trang phục màu xanh dương",
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [],
+      "logic": "and",
+      "semantic_query": "người mặc áo xanh dương"
+    },
+    "relevant": [
+      {
+        "key": {
+          "camera_id": "c1",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t2"
+        },
+        "grade": 3
+      },
+      {
+        "key": {
+          "camera_id": "c2",
+          "video_id": "v1",
+          "run_id": "r1",
+          "track_id": "t2"
+        },
+        "grade": 3
+      }
+    ]
+  },
+  {
+    "id": "ambiguous-01",
+    "dataset_mode": "mock",
+    "split": "ambiguous",
+    "text": "tìm người mặc đồ sáng",
+    "expected_clarification": true,
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [],
+      "logic": "and",
+      "semantic_query": null
+    },
+    "relevant": []
+  },
+  {
+    "id": "ambiguous-02",
+    "dataset_mode": "mock",
+    "split": "ambiguous",
+    "text": "tìm người có túi",
+    "expected_clarification": true,
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [],
+      "logic": "and",
+      "semantic_query": null
+    },
+    "relevant": []
+  },
+  {
+    "id": "unsupported-01",
+    "dataset_mode": "mock",
+    "split": "unsupported",
+    "text": "người đang cầm điện thoại",
+    "expected_clarification": true,
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [],
+      "logic": "and",
+      "semantic_query": null
+    },
+    "relevant": []
+  },
+  {
+    "id": "unsupported-02",
+    "dataset_mode": "mock",
+    "split": "unsupported",
+    "text": "người đi xe đạp",
+    "expected_clarification": true,
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [],
+      "logic": "and",
+      "semantic_query": null
+    },
+    "relevant": []
+  },
+  {
+    "id": "no-relevant-01",
+    "dataset_mode": "mock",
+    "split": "no_relevant",
+    "text": "người mặc áo tím",
+    "expected_clarification": true,
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [],
+      "logic": "and",
+      "semantic_query": "người mặc áo màu tím"
+    },
+    "relevant": []
+  },
+  {
+    "id": "no-relevant-02",
+    "dataset_mode": "mock",
+    "split": "no_relevant",
+    "text": "người mặc áo cam",
+    "expected_clarification": true,
+    "gold_query": {
+      "camera_ids": [
+        "c1",
+        "c2"
+      ],
+      "video_ids": [
+        "v1"
+      ],
+      "time_range": {
+        "start_ms": 0,
+        "end_ms": 4000
+      },
+      "conditions": [],
+      "logic": "and",
+      "semantic_query": "người mặc áo màu cam"
+    },
+    "relevant": []
+  }
+]

@@ -1,0 +1,66 @@
+*
+!*/
+!.gitignore
+!README.md
+!.gitkeep
+!models/irail-yolov8n-head.onnx
+!models/HEAD_MODEL.md
+
+# Index fixtures and evaluation data for search_ui
+!index/
+!index/search_ui/
+!index/search_ui/fixtures/
+!index/search_ui/fixtures/videos.jsonl
+!index/search_ui/fixtures/records.jsonl
+!index/search_ui/fixtures/queries.json
+!index/search_ui/fixtures/manifest.json
+!index/search_ui/fixtures/evaluation_cases.json
+!index/search_ui/fixtures/semantic_eval_records.jsonl
+!index/search_ui/fixtures/semantic_eval_videos.jsonl
+!index/search_ui/fixtures/semantic_eval_manifest.json
+index/search_ui/models/
+index/search_ui/embeddings/
+index/search_ui/evaluation/
+
+# Demo outputs and reviewed attribute examples
+!processed/demo/metadata/videos.jsonl
+!processed/demo/videos/**
+!tracking/demo/frames/**
+!tracking/demo/metadata/*.jsonl
+!tracking/demo/videos/**
+!attributes/demo_attributes.jsonl
+!attributes/demo_attributes.auto.raw.jsonl
+!attributes/demo_attributes.auto.jsonl
+!attributes/demo_attributes.auto.json
+!attributes/street_attributes.auto.raw.jsonl
+!attributes/street_attributes.auto.jsonl
+!attributes/street_attributes.auto.json
+!attributes/cameras/*.json
+!attributes/workspace_attributes.auto.json
+# Workspace uploads are local runtime output, not repository fixtures.
+attributes/cameras/cam_asset-*.json
+attributes/workspace_attributes.auto.json
+!processed/metadata/videos.jsonl
+!tracking/metadata/*.jsonl
+!tracking/frames/**
+
+# Video files (do not commit media/video files)
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Share raw metadata, but keep the source video files local.
+!raw/metadata/videos.jsonl
+
+# Share generated blur metadata; generated videos remain local.
+!privacy/blurred/metadata/videos.jsonl
+!privacy/blurred/demo/metadata/videos.jsonl
+
+# Cache tải model chỉ dùng local; chặn cả README.md được cho phép ở trên.
+/cache/
+
+
+# Per-camera outputs created by ingestion remain local.
+attributes/cameras/*.json
